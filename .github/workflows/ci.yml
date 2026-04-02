@@ -1,0 +1,20 @@
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        sbt: ["1.12.8", "2.0.0-RC10"]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+    - uses: actions/checkout@v6
+    - uses: actions/setup-java@v5
+      with:
+        distribution: temurin
+        java-version: 21
+    - uses: sbt/setup-sbt@v1
+    - run: echo "sbt.version=${{ matrix.sbt }}" > project/build.properties
+    - run: sbt -v test
