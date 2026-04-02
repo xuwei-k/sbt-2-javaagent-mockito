@@ -9,6 +9,7 @@ trait A {
 
 class Test1 extends AnyFunSpec {
   it("test 1") {
+    sys.props("java.class.path").split(":").foreach(println)
     val a = Mockito.mock(classOf[A])
     Mockito.when(a.b).thenReturn(3)
     assert(a.b == 3)
